@@ -61,3 +61,13 @@ jobs:
 
       - name: Sign image (keyless, by digest)
         run: cosign sign --yes ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+
+      - name: Generate SBOM (CycloneDX)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+          format: cyclonedx
+          output: sbom.cdx.json
+
+      - name: Attest SBOM
+        run: cosign attest --yes --type cyclonedx --predicate sbom.cdx.json ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
