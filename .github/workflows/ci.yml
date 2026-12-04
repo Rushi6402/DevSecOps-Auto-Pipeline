@@ -56,3 +56,8 @@ jobs:
 
       - name: Show digest
         run: echo "${{ steps.push.outputs.digest }}"
+
+      - uses: sigstore/cosign-installer@v3
+
+      - name: Sign image (keyless, by digest)
+        run: cosign sign --yes ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
