@@ -29,3 +29,4 @@ def get_data():
 def metrics():
     return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
 # ci trigger
+# ci trigger
