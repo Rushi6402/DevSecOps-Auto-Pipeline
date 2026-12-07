@@ -90,7 +90,8 @@ sequenceDiagram
 ```
 
 ---
-![Uploading cluster-flow.png…]()
+| CI pipeline | ![CI](docs/screens/ci-pipeline.png) |
+
 
 
 ## Threat model and controls
