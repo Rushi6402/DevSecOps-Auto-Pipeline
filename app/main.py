@@ -13,7 +13,7 @@ REQUEST_COUNT = Counter(
 @app.get("/health")
 def health_check():
     REQUEST_COUNT.labels(method="GET", endpoint="/health", status="200").inc()
-    return {"status": "healthy", "version": os.getenv("APP_VERSION", "1.1.0")}
+    return {"status": "healthy", "version": os.getenv("APP_VERSION", "1.2.0")}
 
 @app.get("/api/data")
 def get_data():
