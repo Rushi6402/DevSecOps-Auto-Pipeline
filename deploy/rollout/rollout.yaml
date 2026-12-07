@@ -38,6 +38,9 @@ spec:
           image: ghcr.io/rushi6402/devsecops-auto-pipeline@sha256:302c2fb435c3020c215596fb97c188d9927709df88dd55bc4619dd207e4ba08f
           ports:
             - containerPort: 8000
+          env:
+            - name: SIMULATE_ERROR
+              value: "true"
           readinessProbe:
             httpGet:
               path: /health
