@@ -10,6 +10,14 @@ spec:
       app: demo-app
   strategy:
     canary:
+      analysis:
+        templates:
+          - templateName: error-rate
+        startingStep: 1
+        args:
+          - name: canary-hash
+            valueFrom:
+              podTemplateHashValue: Latest
       steps:
         - setWeight: 20
         - pause: {duration: 30s}
@@ -20,6 +28,10 @@ spec:
     metadata:
       labels:
         app: demo-app
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
     spec:
       containers:
         - name: app
