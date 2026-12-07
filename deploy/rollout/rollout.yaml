@@ -35,7 +35,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: ghcr.io/rushi6402/devsecops-auto-pipeline@sha256:302c2fb435c3020c215596fb97c188d9927709df88dd55bc4619dd207e4ba08f
+          image: ghcr.io/rushi6402/devsecops-auto-pipeline@sha256:1b4d775b1255d3550fbd8c3e3dc18475eb4935841e15ade66e4291b79e48be81
           ports:
             - containerPort: 8000
           readinessProbe:
